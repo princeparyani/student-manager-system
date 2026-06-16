@@ -1,0 +1,11 @@
+<button 
+  class="back-button" 
+  (click)="goBack()"
+  [matTooltip]="toolTipText"
+  matTooltipPosition="above"
+ >
+  
+  <mat-icon class="back-icon">arrow_back</mat-icon>
+  <span class="back-text" *ngIf="showText">Back</span>
+  
+</button>

@@ -1,0 +1,499 @@
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: block !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  position: relative !important;
+  margin-top: 2px !important;
+  overflow: visible !important;
+}
+
+::ng-deep .mat-mdc-form-field-error {
+  font-size: 12px !important;
+  color: #f44336 !important;
+  font-weight: 500 !important;
+  margin: 4px 0 0 0 !important;
+  padding: 0 8px !important;
+  line-height: 1.4 !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+mat-error, .mat-error, .mat-mdc-form-field-error {
+  color: #f44336 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  display: block !important;
+}
+
+.mat-mdc-form-field.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+  border: 2px solid #f44336 !important;
+  border-radius: 4px !important;
+  background-color: rgba(244, 67, 54, 0.02) !important;
+}
+
+.mat-mdc-form-field.mat-form-field-invalid input,
+.mat-mdc-form-field.mat-form-field-invalid textarea,
+.mat-mdc-form-field.mat-form-field-invalid mat-select {
+  color: #d32f2f !important;
+}
+
+.mat-mdc-form-field.ng-valid.ng-touched .mat-mdc-text-field-wrapper {
+  border: 1px solid #4caf50 !important;
+}
+
+::ng-deep .mat-mdc-select-panel {
+  max-height: 250px !important;
+  max-width: 100% !important;
+  position: relative !important;
+  min-width: calc(100% - 32px) !important;
+  transform-origin: center top !important;
+  z-index: 1000 !important;
+}
+
+.form-container {
+  max-width: 100%;
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-row-single {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+  font-size: 14px;
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .mat-mdc-form-field {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  padding: 0 8px !important;
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  padding: 8px 0 !important;
+  min-height: 40px !important;
+}
+
+[_nghost-ng-c3169778581] {
+  display: block;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  min-height: 26vh;
+}
+
+mat-dialog-content {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+:host {
+  display: block;
+  padding: 0;
+  background: transparent;
+  min-height: auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: 100%;
+}
+
+textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.status-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  margin: 8px 0 16px 0;
+}
+
+.status-section label {
+  font-weight: 500;
+  color: #374151;
+  min-width: 50px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+button[mat-button] {
+  font-size: 14px;
+  padding: 6px 16px;
+}
+
+button[mat-raised-button] {
+  padding: 6px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+button[mat-raised-button]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+}
+
+button[mat-raised-button]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 8px;
+  }
+
+  .form-container {
+    padding: 12px;
+  }
+
+  .status-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  button[mat-raised-button],
+  button[mat-button] {
+    width: 100%;
+  }
+}
+
+.mdc-switch__icon,
+.mdc-switch__icons,
+.mdc-switch__icon--on,
+.mdc-switch__icon--off {
+  display: none !important;
+}
+
+.mdc-switch__track {
+  width: 36px !important;
+  height: 14px !important;
+  border-radius: 7px !important;
+  background-color: rgba(0, 0, 0, 0.38) !important;
+  opacity: 1 !important;
+}
+
+.mdc-switch__handle {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background-color: white !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid #9e9e9e !important;
+  transform: translateX(0) !important;
+  transition: all 0.2s ease !important;
+}
+
+.mat-checked .mdc-switch__track {
+  background-color: #4caf50 !important;
+}
+
+.mat-checked .mdc-switch__handle {
+  background-color: white !important;
+  border: 1px solid #4caf50 !important;
+  transform: translateX(16px) !important;
+}
+
+.mdc-switch__handle::before,
+.mdc-switch__handle::after {
+  display: none !important;
+  content: none !important;
+}
+
+.mat-mdc-slide-toggle {
+  display: inline-block !important;
+  margin: 0 !important;
+}
+
+.mat-mdc-slide-toggle .mdc-switch {
+  display: inline-flex !important;
+  width: 52px !important;
+  height: 32px !important;
+  align-items: center !important;
+}
+
+.mat-mdc-slide-toggle .mdc-switch__track {
+  width: 36px !important;
+  height: 14px !important;
+  border-radius: 7px !important;
+  background-color: rgba(0, 0, 0, 0.38) !important;
+  display: block !important;
+}
+
+.mat-mdc-slide-toggle .mdc-switch__handle {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background-color: white !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid #9e9e9e !important;
+  transform: translateX(0) !important;
+  transition: transform 0.2s !important;
+  top: 50% !important;
+  margin-top: -10px !important;
+  left: 2px !important;
+}
+
+.mat-mdc-slide-toggle.mat-checked .mdc-switch__track {
+  background-color: #4caf50 !important;
+}
+
+.mat-mdc-slide-toggle.mat-checked .mdc-switch__handle {
+  transform: translateX(16px) !important;
+  border-color: #4caf50 !important;
+}
+
+.mat-mdc-slide-toggle .mdc-switch__icon,
+.mat-mdc-slide-toggle .mdc-switch__icons {
+  display: none !important;
+}
+
+/* CALENDAR FIXES - ONLY ADDED THESE LINES */
+::ng-deep .cdk-overlay-container {
+  z-index: 999999 !important;
+}
+
+::ng-deep .cdk-overlay-pane {
+  z-index: 999999 !important;
+  max-width: 64vw !important;
+  max-height: 65vh !important;
+}
+
+::ng-deep .mat-datepicker-content {
+  background-color: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
+  padding: 16px !important;
+  width: 300px !important;
+  max-width: 300px !important;
+  border: 1px solid #e0e0e0 !important;
+}
+
+::ng-deep .mat-calendar {
+  width: 100% !important;
+  max-width: 300px !important;
+  font-family: inherit !important;
+}
+
+::ng-deep .mat-calendar-header {
+  padding: 0 0 12px 0 !important;
+  margin-bottom: 8px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+}
+
+::ng-deep .mat-calendar-period {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+  padding: 4px 8px !important;
+  background-color: #f5f5f5 !important;
+  border-radius: 20px !important;
+}
+
+::ng-deep .mat-calendar-previous-button,
+::ng-deep .mat-calendar-next-button {
+  color: #666 !important;
+}
+
+::ng-deep .mat-calendar-table-header {
+  color: #888 !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+}
+
+::ng-deep .mat-calendar-table-header th {
+  padding: 8px 0 !important;
+  text-align: center !important;
+}
+
+::ng-deep .mat-calendar-body-cell {
+  padding: 2px !important;
+}
+
+::ng-deep .mat-calendar-body-cell-content {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 13px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border: 2px solid #3f51b5 !important;
+  background-color: transparent !important;
+}
+
+::ng-deep .mat-calendar-body-selected {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  box-shadow: 0 2px 5px rgba(63, 81, 181, 0.3) !important;
+}
+
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content {
+  background-color: #e0e0e0 !important;
+}
+
+::ng-deep .mat-calendar-body-disabled > .mat-calendar-body-cell-content {
+  color: #ccc !important;
+}
+
+::ng-deep .mat-calendar-body-label {
+  font-weight: 600 !important;
+  color: #666 !important;
+  padding: 12px 0 4px 0 !important;
+}
+
+::ng-deep .mat-calendar-table {
+  width: 100% !important;
+}
+
+::ng-deep .mat-calendar-body tr {
+  height: 36px !important;
+}
+
+::ng-deep .mat-datepicker-content {
+  animation: calendarFadeIn 0.2s ease-out !important;
+}
+
+@keyframes calendarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container mat-error,
+.form-container .mat-error,
+.form-container .mat-mdc-form-field-error {
+  color: #f44336 !important;
+  display: block !important;
+  font-size: 12px !important;
+  margin-top: 4px !important;
+}
+
+
+
+.refresh-history {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  border-radius: 4px;
+  font-size: 13px;
+  animation: slideIn 0.3s;
+}
+
+.event-add {
+  background: #e8f5e9;
+  border-left: 4px solid #4caf50;
+}
+
+.event-update {
+  background: #fff3e0;
+  border-left: 4px solid #ff9800;
+}
+
+.event-delete {
+  background: #ffebee;
+  border-left: 4px solid #f44336;
+}
+
+.event-refresh {
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+}
+
+.event-time {
+  font-family: monospace;
+  font-size: 11px;
+  color: #666;
+}
+
+.event-action {
+  font-weight: bold;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: white;
+}
+
+.event-message {
+  flex: 1;
+}
+
+.event-name {
+  font-weight: 500;
+  color: #333;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

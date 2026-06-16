@@ -1,0 +1,134 @@
+<form [formGroup]="studentForm" (ngSubmit)="OnSubmit()">
+
+  <!-- FORM CONTENT -->
+  <div class="form-container">
+
+    <!-- Full Name and Email -->
+    <div class="form-row">
+      <!-- Full Name -->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="fullName" placeholder="Enter full name">
+        
+        <mat-error *ngIf="studentForm.get('fullName')?.hasError('required') && (studentForm.get('fullName')?.dirty || studentForm.get('fullName')?.touched)">
+          Name is required
+        </mat-error>
+        
+        <mat-error *ngIf="studentForm.get('fullName')?.hasError('pattern') && (studentForm.get('fullName')?.dirty || studentForm.get('fullName')?.touched)">
+          Only letters allowed (no numbers)
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="Enter email">
+        
+        <mat-error *ngIf="studentForm.get('email')?.hasError('required') && (studentForm.get('email')?.dirty || studentForm.get('email')?.touched)">
+          Email is required
+        </mat-error>
+        
+        <mat-error *ngIf="studentForm.get('email')?.hasError('email') && (studentForm.get('email')?.dirty || studentForm.get('email')?.touched)">
+          Please enter a valid email address
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Contact and Address -->
+    <div class="form-row">
+      <!-- Contact-->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Contact</mat-label>
+        <input matInput formControlName="contact" placeholder="Enter contact">
+        
+        <mat-error *ngIf="studentForm.get('contact')?.hasError('required') && (studentForm.get('contact')?.dirty || studentForm.get('contact')?.touched)">
+          Contact is required
+        </mat-error>
+        
+        <mat-error *ngIf="studentForm.get('contact')?.hasError('pattern') && (studentForm.get('contact')?.dirty || studentForm.get('contact')?.touched)">
+          Please enter 10 digits only
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Address -->
+ <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Address</mat-label>
+        <input matInput formControlName="address" placeholder="Enter address">
+        
+        <mat-error *ngIf="studentForm.get('address')?.hasError('minlength') && (studentForm.get('address')?.dirty || studentForm.get('address')?.touched)">
+          Address must be at least 5 characters
+        </mat-error>
+        
+        <mat-error *ngIf="studentForm.get('address')?.hasError('pattern') && (studentForm.get('address')?.dirty || studentForm.get('address')?.touched)">
+          Please enter a valid address (letters, numbers, spaces, commas, dots, hyphens only)
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Course and Admission Date  -->
+    <div class="form-row">
+      <!-- Course-->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Course</mat-label>
+        <mat-select formControlName="course">
+          <mat-option *ngFor="let course of courseList" [value]="course">
+            {{ course }}
+          </mat-option>
+        </mat-select>
+        
+        <mat-error *ngIf="studentForm.get('course')?.hasError('required') && (studentForm.get('course')?.dirty || studentForm.get('course')?.touched)">
+          Please select a course
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Admission Date  -->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Admission Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="admissionDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <!-- Status  -->
+    <div class="status-section">
+      <label>Status:</label>
+      <mat-slide-toggle 
+        [formControl]="statusControl"
+        (change)="onStatusChange($event)">
+        {{ statusControl.value ? 'Active' : 'Inactive' }}
+      </mat-slide-toggle>
+    </div>
+
+  </div>
+
+  <!-- BUTTONS SECTION -->
+  <div class="form-actions">
+    <button mat-button type="button" (click)="closePopup()">
+      Cancel
+    </button>
+    <button mat-raised-button color="primary" type="submit">
+      {{ student?.id ? 'Update' : 'Save' }}
+    </button>
+  </div>
+
+  <!--behaviour subject -->
+  <div *ngIf="refreshHistory.length > 0" class="refresh-history">
+  <h4>📋 Recent Activity</h4>
+  <div *ngFor="let event of refreshHistory" 
+       class="event-item" 
+       [ngClass]="{
+         'event-add': event.action === 'add',
+         'event-update': event.action === 'update',
+         'event-delete': event.action === 'delete',
+         'event-refresh': event.action === 'refresh'
+       }">
+    <span class="event-time">{{ event.time | date:'HH:mm:ss' }}</span>
+    <span class="event-action">{{ event.action | uppercase }}</span>
+    <span class="event-message">{{ event.message }}</span>
+    <span *ngIf="event.name" class="event-name">- {{ event.name }}</span>
+  </div>
+</div>
+
+</form>

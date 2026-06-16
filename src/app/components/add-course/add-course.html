@@ -1,0 +1,42 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title>{{ data ? 'Edit Course' : 'Add New Course' }}</h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="courseForm">
+      <!-- Course Name -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Course Name</mat-label>
+        <input matInput formControlName="name" placeholder="Enter course name (e.g., Angular, React)">
+        <mat-error *ngIf="courseForm.get('name')?.hasError('required')">
+          Course name is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Course Description -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="3" 
+                  placeholder="Enter course description"></textarea>
+      </mat-form-field>
+
+      <!-- Course Duration -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Duration (in months)</mat-label>
+        <input matInput type="number" formControlName="duration" placeholder="e.g., 6">
+      </mat-form-field>
+
+      <!-- Course Fee -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Course Fee (₹)</mat-label>
+        <input matInput type="number" formControlName="fee" placeholder="e.g., 25000">
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="courseForm.invalid">
+      {{ data ? 'Update' : 'Add' }} Course
+    </button>
+  </mat-dialog-actions>
+</div>

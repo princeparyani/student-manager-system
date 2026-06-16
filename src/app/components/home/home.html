@@ -1,0 +1,99 @@
+<div class="home-container" [class.dark-theme]="themeService.getCurrentTheme() === 'dark'">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <app-back-button [showText]="false" tooltipText="Go back" fallbackRoute="/dashboard">
+    </app-back-button>
+    <h1>Welcome back, {{ userName }}! 👋</h1>
+    <p>Here's what's happening with your students today.</p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card total">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Total Students</span>
+          <span class="stat-value">{{ totalStudents }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card active">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Active Students</span>
+          <span class="stat-value">{{ activeStudents }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card inactive">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>cancel</mat-icon>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Inactive Students</span>
+          <span class="stat-value">{{ inactiveStudents }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card courses">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>menu_book</mat-icon>
+        </div>
+        <div class="stat-details">
+          <span class="stat-label">Total Courses</span>
+          <span class="stat-value">{{ totalCourses }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+
+  <div class="chart-section">
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>📊 Course Distribution</mat-card-title>
+        <mat-card-subtitle>Student enrollment by course</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          <ngx-charts-pie-chart [results]="chartData" [view]="view" [scheme]="colorScheme" [legend]="showLegend"
+            [labels]="showLabels" [doughnut]="doughnut" [gradient]="gradient" [animations]="animations"
+            (select)="onSelect($event)">
+          </ngx-charts-pie-chart>
+        </div>
+
+        <div *ngIf="chartData.length === 0" class="no-data-message">
+          <p>No course data available</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+
+  <!-- Quick Navigation -->
+  <div class="quick-nav">
+    <h2>Quick Navigation</h2>
+    <div class="nav-buttons">
+      <button mat-raised-button color="primary" routerLink="/student-list">
+        <mat-icon>people</mat-icon>
+        Go to Student List
+      </button>
+
+      <button mat-raised-button color="accent" routerLink="/courses">
+        <mat-icon>menu_book</mat-icon>
+        Go to Courses
+      </button>
+    </div>
+  </div>
+

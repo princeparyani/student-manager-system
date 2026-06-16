@@ -1,0 +1,159 @@
+<div class="performance-container">
+  <!-- Header with Student Info -->
+  <div class="header">
+    <app-back-button [showText]="true" toolTipText="back to dashboard" fallbackRoute="/home"></app-back-button>
+    <h2>Student Performance Report</h2>
+    <p>{{ data?.studentName }} - {{ data?.course }}</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card average">
+      <mat-card-content>
+        <div class="card-icon">📊</div>
+        <div class="card-details">
+          <span class="label">Average Score</span>
+          <span class="value">{{ averageScore() | number:'1.1-1' }}%</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card attendance">
+      <mat-card-content>
+        <div class="card-icon">📅</div>
+        <div class="card-details">
+          <span class="label">Attendance</span>
+          <span class="value">{{ attendancePercentage() | number:'1.1-1' }}%</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card total-grades">
+      <mat-card-content>
+        <div class="card-icon">📝</div>
+        <div class="card-details">
+          <span class="label">Total Grades</span>
+          <span class="value">{{ grades().length }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card grade">
+      <mat-card-content>
+        <div class="card-icon">🎓</div>
+        <div class="card-details">
+          <span class="label">Overall Grade</span>
+          <span class="value" [style.color]="getGradeColor(overallGrade())">
+            {{ overallGrade() }}
+          </span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Subject-wise Performance -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Subject-wise Performance</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let subject of subjectPerformance()" class="subject-progress">
+        <div class="subject-header">
+          <span class="subject-name">{{ subject.name }}</span>
+          <span class="subject-score">{{ subject.average | number:'1.1-1' }}%</span>
+        </div>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="subject.average"
+          [color]="getProgressColor(subject.average)">
+        </mat-progress-bar>
+        <div class="subject-details">
+          <small>Highest: {{ subject.highest | number:'1.1-1' }}% | 
+                 Lowest: {{ subject.lowest | number:'1.1-1' }}%</small>
+        </div>
+      </div>
+      <div *ngIf="subjectPerformance().length === 0" class="no-data-small">
+        <p>No grades yet. Add a grade to see subject performance.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Grades Table -->
+  <mat-card class="grades-card">
+    <mat-card-header>
+      <mat-card-title>Grades History</mat-card-title>
+      <mat-card-subtitle>{{ grades().length }} records</mat-card-subtitle>
+      <button mat-raised-button color="primary" (click)="openAddGrade()">
+        <mat-icon>add</mat-icon> Add Grade
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <table class="grades-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Exam Type</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let grade of grades()">
+            <td>{{ grade.subject }}</td>
+            <td>{{ grade.examType | titlecase }}</td>
+            <td>{{ grade.score }}/{{ grade.maxScore }}</td>
+            <td>
+              <div class="score-cell">
+                <span>{{ grade.percentage | number:'1.1-1' }}%</span>
+                <mat-progress-bar
+                  mode="determinate"
+                  [value]="grade.percentage"
+                  [color]="getProgressColor(grade.percentage)">
+                </mat-progress-bar>
+              </div>
+            </td>
+            <td>
+              <span class="grade-badge" [style.background]="getGradeBadgeColor(grade.grade)">
+                {{ grade.grade }}
+              </span>
+            </td>
+            <td>{{ grade.examDate | date:'mediumDate' }}</td>
+            <td>
+              <button mat-icon-button color="primary" (click)="editGrade(grade)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteGrade(grade.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="grades().length === 0">
+            <td colspan="7" class="no-data">
+              <mat-icon>info</mat-icon>
+              <p>No grades added yet. Click "Add Grade" to start tracking performance.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Recommendations -->
+  <mat-card class="recommendations-card" *ngIf="recommendations().length > 0">
+    <mat-card-header>
+      <mat-icon mat-card-avatar>lightbulb</mat-icon>
+      <mat-card-title>Recommendations</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ul>
+        <li *ngFor="let rec of recommendations()">
+          {{ rec }}
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+</div>

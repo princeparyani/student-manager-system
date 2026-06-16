@@ -1,0 +1,185 @@
+<div class="signup-container">
+  <mat-card class="signup-card">
+    <mat-card-header>
+      <mat-card-title>
+        <h1>Create Account ✨</h1>
+      </mat-card-title>
+      <mat-card-subtitle>
+        Sign up to manage your students
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Signup Form (visible before OTP) -->
+      <form [formGroup]="signupForm" *ngIf="!isOtpSent">
+        <!-- Full Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" placeholder="Enter your full name">
+          <mat-icon matSuffix>person</mat-icon>
+          <mat-error *ngIf="signupForm.get('fullName')?.hasError('required')">
+            Full name is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('fullName')?.hasError('pattern')">
+            Only letters allowed
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="Enter your email">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="signupForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Phone Number (for OTP) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput formControlName="phone" placeholder="10-digit mobile number">
+          <mat-icon matSuffix>phone</mat-icon>
+          <mat-error *ngIf="signupForm.get('phone')?.hasError('required')">
+            Phone number is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('phone')?.hasError('pattern')">
+            Enter a valid 10-digit number
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+            placeholder="Create a password">
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="signupForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('password')?.hasError('minlength')">
+            Password must be at least 8 characters
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword"
+            placeholder="Confirm your password">
+          <button mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword" type="button">
+            <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="signupForm.get('confirmPassword')?.hasError('required')">
+            Please confirm your password
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('confirmPassword')?.hasError('passwordMismatch')">
+            Passwords do not match
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Country -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Country</mat-label>
+          <mat-select formControlName="country" (selectionChange)="onCountryChange($event)">
+            <mat-option *ngFor="let country of countries" [value]="country.code">
+              {{ country.name }}
+            </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="isLoadingCountries">Loading countries...</mat-hint>
+        </mat-form-field>
+
+        <!-- State -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>State</mat-label>
+          <mat-select formControlName="state">
+            <mat-option *ngFor="let state of states" [value]="state.name">
+              {{ state.name }}
+            </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="isLoadingStates">Loading states...</mat-hint>
+        </mat-form-field>
+
+        <!-- Send OTP Button -->
+        <button mat-raised-button color="primary" class="full-width" (click)="sendOtp()"
+          [disabled]="isSendingOtp || signupForm.invalid">
+          <mat-spinner *ngIf="isSendingOtp" diameter="20"></mat-spinner>
+          <span *ngIf="!isSendingOtp">Send OTP</span>
+        </button>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="error-message">
+          <mat-icon>error</mat-icon>
+          {{ errorMessage }}
+        </div>
+      </form>
+
+      <!-- OTP Verification Form (visible after OTP sent) -->
+      <div *ngIf="isOtpSent && !isOtpVerified">
+        <div class="otp-header">
+          <div>
+            <h3>📱 Verify Phone Number</h3>
+            <p>OTP sent to <strong>{{ otpSentTo }}</strong></p>
+          </div>
+          <button class="edit-phone" (click)="editPhoneNumber()">Edit</button>
+        </div>
+
+        <form [formGroup]="otpForm">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Enter OTP</mat-label>
+            <input matInput formControlName="otp" placeholder="6-digit OTP" maxlength="6">
+            <mat-icon matSuffix>verified</mat-icon>
+            <mat-error *ngIf="otpForm.get('otp')?.hasError('required')">
+              OTP is required
+            </mat-error>
+            <mat-error *ngIf="otpForm.get('otp')?.hasError('pattern')">
+              Enter 6-digit OTP
+            </mat-error>
+          </mat-form-field>
+
+          <div class="resend-section">
+            <span *ngIf="resendTimer > 0">Resend OTP in {{ resendTimer }}s</span>
+            <button type="button" *ngIf="resendTimer === 0" (click)="resendOtp()" class="resend-btn">
+              Resend OTP
+            </button>
+          </div>
+
+          <button mat-raised-button color="primary" class="full-width" (click)="verifyOtp()"
+            [disabled]="isVerifyingOTP || otpForm.invalid">
+            <mat-spinner *ngIf="isVerifyingOTP" diameter="20"></mat-spinner>
+            <span *ngIf="!isVerifyingOTP">Verify & Create Account</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Creating your account...</p>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage && !isLoading" class="success-message">
+        <mat-icon>check_circle</mat-icon>
+        {{ successMessage }}
+      </div>
+
+      <!-- Error Message for OTP Section -->
+      <div *ngIf="errorMessage && isOtpSent" class="error-message">
+        <mat-icon>error</mat-icon>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Login Link -->
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>

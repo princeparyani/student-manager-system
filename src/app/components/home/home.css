@@ -1,0 +1,383 @@
+.home-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  margin-bottom: 28px;
+}
+
+.welcome-section h1 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.welcome-section p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ===== STAT CARDS ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #475569 !important;
+}
+
+.stat-card mat-card-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 20px !important;
+  background: transparent !important;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.total .stat-icon {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.active .stat-icon {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.inactive .stat-icon {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.courses .stat-icon {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fb923c;
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* ===== CHART CARD ===== */
+.chart-section {
+  margin-bottom: 28px;
+}
+
+.chart-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.chart-card mat-card-header {
+  background: #263548 !important;
+  padding: 18px 24px !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.chart-card mat-card-title {
+  color: #f1f5f9 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+.chart-card mat-card-subtitle {
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+  margin: 4px 0 0 !important;
+}
+
+.chart-card mat-card-content {
+  padding: 20px 24px 24px !important;
+  background: transparent !important;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 360px;
+}
+
+.chart-container ::ng-deep .ngx-charts {
+  background: transparent !important;
+}
+
+.chart-container ::ng-deep text {
+  fill: #cbd5e1 !important;
+  font-size: 12px !important;
+}
+
+.chart-container ::ng-deep .legend-label-text {
+  fill: #94a3b8 !important;
+  color: #94a3b8 !important;
+}
+
+.chart-container ::ng-deep .legend-wrap,
+.chart-container ::ng-deep .chart-legend {
+  background: transparent !important;
+}
+
+.no-data-message {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+
+/* ===== QUICK NAV ===== */
+.quick-nav {
+  margin-bottom: 28px;
+}
+
+.quick-nav h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #f1f5f9;
+  margin: 0 0 14px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-buttons button {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 10px 20px !important;
+  transition: background 0.2s, border-color 0.2s !important;
+}
+
+.nav-buttons button:hover {
+  background: #263548 !important;
+  border-color: #475569 !important;
+}
+
+.nav-buttons button mat-icon {
+  color: #94a3b8 !important;
+  margin-right: 6px !important;
+}
+
+/* ===== COURSE DISTRIBUTION ===== */
+.course-distribution {
+  margin-bottom: 28px;
+}
+
+.course-distribution h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #f1f5f9;
+  margin: 0 0 14px;
+}
+
+.course-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 20px 24px !important;
+}
+
+.course-item {
+  margin-bottom: 18px;
+}
+
+.course-item:last-child {
+  margin-bottom: 0;
+}
+
+.course-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.course-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.course-count {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ===== LIGHT MODE OVERRIDES ===== */
+
+
+/* ===== LIGHT MODE OVERRIDES ===== */
+.home-container:not(.dark-theme) .stat-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.home-container:not(.dark-theme) .stat-card mat-card-content {
+  background: #ffffff !important;
+}
+
+.home-container:not(.dark-theme) .stat-value {
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .stat-label {
+  color: #64748b !important;
+}
+
+.home-container:not(.dark-theme) .total .stat-icon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.home-container:not(.dark-theme) .active .stat-icon {
+  background: rgba(34, 197, 94, 0.1) !important;
+  color: #22c55e !important;
+}
+
+.home-container:not(.dark-theme) .inactive .stat-icon {
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #ef4444 !important;
+}
+
+.home-container:not(.dark-theme) .courses .stat-icon {
+  background: rgba(251, 146, 60, 0.1) !important;
+  color: #f97316 !important;
+}
+
+.home-container:not(.dark-theme) .chart-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.home-container:not(.dark-theme) .chart-card mat-card-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.home-container:not(.dark-theme) .chart-card mat-card-title {
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .chart-card mat-card-subtitle {
+  color: #64748b !important;
+}
+
+.home-container:not(.dark-theme) .chart-card mat-card-content {
+  background: #ffffff !important;
+}
+
+.home-container:not(.dark-theme) .chart-container ::ng-deep text {
+  fill: #334155 !important;
+}
+
+.home-container:not(.dark-theme) .chart-container ::ng-deep .legend-label-text {
+  fill: #64748b !important;
+  color: #64748b !important;
+}
+
+.home-container:not(.dark-theme) .welcome-section h1 {
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .welcome-section p {
+  color: #64748b !important;
+}
+
+.home-container:not(.dark-theme) .quick-nav h2,
+.home-container:not(.dark-theme) .course-distribution h2 {
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .nav-buttons button {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .nav-buttons button mat-icon {
+  color: #64748b !important;
+}
+
+.home-container:not(.dark-theme) .course-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.home-container:not(.dark-theme) .course-name {
+  color: #1e293b !important;
+}
+
+.home-container:not(.dark-theme) .course-count {
+  color: #64748b !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+  }
+}

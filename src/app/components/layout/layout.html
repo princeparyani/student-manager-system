@@ -1,0 +1,74 @@
+<!-- src/app/components/layout/layout.component.html -->
+<div class="dashboard-container" [class.dark-theme]="themeService.getCurrentTheme() === 'dark'">
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <app-back-button [showText]="true" tooltipText="Go back" fallbackRoute="/home">
+            </app-back-button>
+            <h1 class="page-title">{{ getPageTitle() }}</h1>
+        </div>
+
+        <div class="top-bar-right">
+
+        </div>
+    </div>
+
+    <!-- Persistent Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <mat-icon class="logo">school</mat-icon>
+            <h2>Student<span>Manager</span></h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <!-- Home - sabko dikhega -->
+            <a class="menu-item" routerLink="/home" routerLinkActive="active">
+                <mat-icon>home</mat-icon>
+                <span>Home</span>
+            </a>
+
+            <!-- Student List - sabko dikhega (test ke liye) -->
+            <a class="menu-item" routerLink="/student-list" routerLinkActive="active">
+                <mat-icon>people</mat-icon>
+                <span>Student List</span>
+            </a>
+
+            <!-- Tasks - sabko dikhega -->
+            <a class="menu-item" routerLink="/todo" routerLinkActive="active">
+                <mat-icon>checklist</mat-icon>
+                <span>Tasks</span>
+            </a>
+
+            <!-- Courses - sabko dikhega (test ke liye) -->
+            <a class="menu-item" routerLink="/courses" routerLinkActive="active">
+                <mat-icon>menu_book</mat-icon>
+                <span>Courses</span>
+            </a>
+
+            <div class="sidebar-footer">
+
+                <button mat-button class="profile-btn" (click)="openProfile()">
+                    <mat-icon>account_circle</mat-icon>
+                    <span>{{ currentUser?.fullName || 'Profile' }}</span>
+                </button>
+                <!-- Theme Toggle Button -->
+                <button class="menu-item theme-toggle" (click)="toggleTheme()" title="Toggle dark/light mode">
+                    <mat-icon *ngIf="themeService.getCurrentTheme() === 'light'">dark_mode</mat-icon>
+                    <mat-icon *ngIf="themeService.getCurrentTheme() === 'dark'">light_mode</mat-icon>
+                    <span>Theme</span>
+                </button>
+
+                <!-- Logout Button -->
+                <button class="menu-item logout-btn" (click)="logout()">
+                    <mat-icon>logout</mat-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-content">
+        <router-outlet></router-outlet>
+    </div>
+</div>

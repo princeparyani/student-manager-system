@@ -1,1 +1,401 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+}
+
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #6a11cb 0%, #c471ed 50%, #f64f59 100%);
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  background: white !important;
+}
+
+/* Header */
+mat-card-header {
+  background: linear-gradient(135deg, #6a11cb, #c471ed) !important;
+  padding: 30px 28px !important;
+  display: block !important;
+  text-align: center;
+}
+
+mat-card-header mat-card-title h1 {
+  color: white !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+mat-card-header mat-card-subtitle {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.95rem !important;
+  margin-top: 6px !important;
+}
+
+/* Content */
+mat-card-content {
+  padding: 28px 28px 32px !important;
+  background: white;
+}
+
+/* Form fields */
+.full-width {
+  width: 100% !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+}
+
+/* Fix Material outline appearance */
+.full-width .mdc-notched-outline__leading,
+.full-width .mdc-notched-outline__notch,
+.full-width .mdc-notched-outline__trailing {
+  border-color: #d1d5db !important;
+}
+
+.full-width:hover .mdc-notched-outline__leading,
+.full-width:hover .mdc-notched-outline__notch,
+.full-width:hover .mdc-notched-outline__trailing {
+  border-color: #6a11cb !important;
+}
+
+.full-width .mat-mdc-text-field-wrapper {
+  background: #fafafa !important;
+}
+
+.full-width .mat-mdc-floating-label {
+  color: #6b7280 !important;
+}
+
+.full-width input,
+.full-width .mat-mdc-select-value {
+  color: #111827 !important;
+  font-size: 0.95rem !important;
+}
+
+/* Error messages */
+.mat-mdc-form-field-error {
+  color: #ef4444 !important;
+  font-size: 0.8rem !important;
+}
+
+/* Signup button */
+.signup-button {
+  width: 100% !important;
+  height: 48px !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  background: linear-gradient(135deg, #6a11cb, #c471ed) !important;
+  color: white !important;
+  margin-top: 8px !important;
+  box-shadow: 0 4px 15px rgba(106, 17, 203, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.signup-button:hover:not([disabled]) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(106, 17, 203, 0.5) !important;
+}
+
+.signup-button[disabled] {
+  opacity: 0.7 !important;
+}
+
+/* Messages */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ef4444;
+  font-size: 0.875rem;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #10b981;
+  font-size: 0.875rem;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+/* Login link */
+.login-link {
+  text-align: center;
+  margin-top: 20px;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.login-link a {
+  color: #6a11cb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Loading */
+.loading-countries {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .signup-card {
+    max-width: 95% !important;
+  }
+
+  mat-card-content {
+    padding: 20px 16px 24px !important;
+  }
+}
+
+/* Fix mat-select dropdown overlay */
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}
+
+.cdk-overlay-pane {
+  z-index: 9999 !important;
+}
+
+.mat-mdc-select-panel {
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+.country-panel {
+  max-height: 200px !important;
+  margin-top: 4px !important;
+}
+
+
+/* Force dropdown to appear above everything */
+.cdk-overlay-container {
+  position: fixed !important;
+  z-index: 99999 !important;
+  pointer-events: none;
+}
+
+.cdk-overlay-connected-position-bounding-box {
+  pointer-events: auto;
+}
+
+.mat-mdc-select-panel {
+  max-height: 250px !important;
+  overflow-y: auto !important;
+}
+
+/* Profile dialog panel */
+/* Fix profile dialog container */
+.profile-dialog-panel {
+  max-height: 90vh !important;
+}
+
+.profile-dialog-panel .mat-mdc-dialog-container {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.profile-dialog-panel .mdc-dialog__surface {
+  border-radius: 12px !important;
+  overflow-y: auto !important;
+  max-height: 90vh !important;
+}
+
+.profile-dialog-panel .mat-mdc-dialog-content {
+  padding: 0 !important;
+  max-height: none !important;
+}
+
+app-courses {
+  position: relative;
+  z-index: 1;
+}
+
+.form-overlay {
+  position: fixed !important;
+  z-index: 99999 !important;
+}
+
+
+mat-card {
+  background: var(--color-background-secondary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+mat-card-header {
+  background: transparent !important;
+}
+
+mat-card-content {
+  background: transparent !important;
+}
+
+
+.mat-mdc-dialog-surface .field input,
+.mat-mdc-dialog-surface .field textarea {
+  background: var(--color-background-secondary) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-secondary) !important;
+}
+
+
+
+/* Fix course cards in dark mode */
+.course-card .course-name {
+  color: var(--color-text-primary) !important;
+}
+
+.course-card .course-desc {
+  color: var(--color-text-secondary) !important;
+}
+
+.course-card .course-meta span {
+  color: var(--color-text-secondary) !important;
+}
+
+.course-card .course-footer {
+  color: var(--color-text-secondary) !important;
+  border-top-color: var(--color-border-tertiary) !important;
+}
+
+.stat-label {
+  color: var(--color-text-secondary) !important;
+}
+
+.stat-value {
+  color: var(--color-text-primary) !important;
+}
+
+.courses-header h1 {
+  color: var(--color-text-primary) !important;
+}
+
+
+
+.dark-theme .course-card {
+  background: #1e2937 !important;
+  border-color: #334155 !important;
+}
+
+.dark-theme .stat-box {
+  background: #1e2937 !important;
+  border-color: #334155 !important;
+}
+
+
+
+
+
+/* ✅ Fix text visibility in dark mode course cards */
+.dark-theme .course-name {
+  color: #f1f5f9 !important;
+}
+
+.dark-theme .course-desc {
+  color: #94a3b8 !important;
+}
+
+.dark-theme .course-meta span {
+  color: #94a3b8 !important;
+}
+
+.dark-theme .course-footer {
+  color: #94a3b8 !important;
+  border-top-color: #334155 !important;
+}
+
+.dark-theme .stat-label {
+  color: #94a3b8 !important;
+}
+
+.dark-theme .stat-value {
+  color: #f1f5f9 !important;
+}
+
+.dark-theme .courses-header h1 {
+  color: #f1f5f9 !important;
+}
+
+/* ✅ Fix light mode - remove dark backgrounds */
+.home-container:not(.dark-theme) .course-card,
+body:not(.dark-theme) .course-card {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+body:not(.dark-theme) .stat-box {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+body:not(.dark-theme) .course-name {
+  color: #1e293b !important;
+}
+
+body:not(.dark-theme) .course-desc {
+  color: #64748b !important;
+}
+
+body:not(.dark-theme) .course-meta span {
+  color: #64748b !important;
+}
+
+body:not(.dark-theme) .course-footer {
+  color: #64748b !important;
+}
+
+body:not(.dark-theme) .stat-label {
+  color: #64748b !important;
+}
+
+body:not(.dark-theme) .stat-value {
+  color: #1e293b !important;
+}
+
+body:not(.dark-theme) .courses-header h1 {
+  color: #1e293b !important;
+}
+
+body:not(.dark-theme) .courses-header h1 {
+  color: #ffffff !important;
+}

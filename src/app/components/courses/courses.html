@@ -1,0 +1,127 @@
+<div class="courses-container">
+
+  <!-- Header -->
+  <div class="courses-header">
+    <app-back-button [showText]="true" fallbackRoute="/home"></app-back-button>
+    <h1>Course Management</h1>
+    <button class="add-btn" (click)="openAddForm()">
+      <span>+</span> Add Course
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <mat-icon>menu_book</mat-icon>
+      <div>
+        <span class="stat-label">Total Courses</span>
+        <span class="stat-value">{{ courses.length }}</span>
+      </div>
+    </div>
+    <div class="stat-box">
+      <mat-icon>people</mat-icon>
+      <div>
+        <span class="stat-label">Enrolled Students</span>
+        <span class="stat-value">{{ totalEnrolled }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading courses...</p>
+  </div>
+
+  <!-- Courses Grid -->
+  <div class="courses-grid" *ngIf="!isLoading">
+    <div class="empty-state" *ngIf="courses.length === 0">
+      <mat-icon>menu_book</mat-icon>
+      <p>No courses found. Click "Add Course" to create one.</p>
+    </div>
+
+    <div class="course-card" *ngFor="let course of courses">
+      <div class="course-card-header">
+        <div class="course-icon">
+          <mat-icon>school</mat-icon>
+        </div>
+        <div class="course-actions">
+          <button class="edit-btn" (click)="openEditForm(course)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button class="delete-btn" (click)="deleteCourse(course)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+      <h3 class="course-name">{{ course.name }}</h3>
+      <p class="course-desc">{{ course.description || 'No description' }}</p>
+      <div class="course-meta">
+        <span *ngIf="course.duration">
+          <mat-icon>schedule</mat-icon> {{ course.duration }} months
+        </span>
+        <span *ngIf="course.fee">
+          <mat-icon>currency_rupee</mat-icon> {{ course.fee | number }}
+        </span>
+      </div>
+      <div class="course-footer">
+        <mat-icon>people</mat-icon>
+        <span>{{ course.enrolledCount || 0 }} students enrolled</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog Template - outside main div -->
+<ng-template #courseFormTemplate>
+  <div style="padding: 24px; min-width: 400px;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 500;">
+        {{ editingCourse ? 'Edit Course' : 'Add New Course' }}
+      </h2>
+      <button mat-icon-button (click)="closeForm()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form [formGroup]="courseForm" (ngSubmit)="submit()">
+
+      <div class="field">
+        <label>Course Name *</label>
+        <input formControlName="name" placeholder="e.g., Angular, React, Node.js">
+        <span class="error" *ngIf="courseForm.get('name')?.hasError('required') && courseForm.get('name')?.touched">
+          Name is required
+        </span>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea formControlName="description" placeholder="Course description..." rows="3"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Duration (months)</label>
+          <input formControlName="duration" type="number" placeholder="e.g., 6">
+        </div>
+        <div class="field">
+          <label>Fee (₹)</label>
+          <input formControlName="fee" type="number" placeholder="e.g., 20000">
+        </div>
+      </div>
+
+      <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="success-msg" *ngIf="successMessage">{{ successMessage }}</div>
+
+      <div
+        style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-border-tertiary);">
+        <button type="button" class="cancel-btn" (click)="closeForm()">Cancel</button>
+        <button type="submit" class="submit-btn">
+          {{ editingCourse ? 'Update Course' : 'Add Course' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</ng-template>

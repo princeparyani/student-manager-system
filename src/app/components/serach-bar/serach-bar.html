@@ -1,0 +1,33 @@
+<div class="search-container">
+  <!-- Search Input with Signal -->
+  <div class="search-input-wrapper">
+    <mat-icon class="search-icon">search</mat-icon>
+    <input
+      type="text"
+      [placeholder]="placeHolder"
+      [value]="currentSearchTerm()"
+      (input)="onSearchInput($event)"
+      class="search-input"
+    />
+    <button 
+      *ngIf="currentSearchTerm()" 
+      class="clear-button"
+      (click)="clear()"
+      mat-icon-button
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Filter Options (Conditional) -->
+  <div class="filters" *ngIf="showFilter">
+    <mat-form-field appearance="outline" class="filter-select">
+      <mat-label>Search in</mat-label>
+      <mat-select [(value)]="selectedFilter" (selectionChange)="onFilterChange()">
+        <mat-option *ngFor="let option of filterOption" [value]="option">
+          {{ option | titlecase }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>

@@ -1,0 +1,314 @@
+::ng-deep .mat-mdc-dialog-surface {
+  /* margin-top: 150%; */
+ width: 154%;
+  
+}
+
+/* Page background */
+:host {
+  display: block;
+  padding: 30px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+}
+
+/* Card container */
+.page-container {
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+/* Header section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  position: relative;
+}
+
+/* Header underline accent */
+.header h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 55px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+}
+
+/* Add Student button */
+.header button {
+  padding: 10px 22px;
+  font-weight: 600;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  color: black;
+}
+
+.header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(79, 70, 229, 0.35);
+}
+
+/* Table container */
+.table-container {
+  overflow-x: auto;
+  border-radius: 14px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+
+/* Header cells */
+th.mat-header-cell {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 16px;
+}
+
+/* Data cells */
+td.mat-cell {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Row hover effect */
+tr.mat-row {
+  transition: background 0.3s ease;
+}
+
+tr.mat-row:hover {
+  background: #f3f4f6;
+}
+
+/* Zebra rows */
+tr.mat-row:nth-child(even) {
+  background: #fafafa;
+}
+
+/* Status badges */
+td.mat-cell span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Active status */
+td.mat-cell span:contains("Active") {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Inactive status */
+td.mat-cell span:not(:contains("Active")) {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Action buttons */
+td.mat-cell button {
+  transition: transform 0.2s ease;
+}
+
+td.mat-cell button:hover {
+  transform: scale(1.15);
+}
+
+/* Dialog title */
+mat-dialog-content h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Close button */
+.close-button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 26px;
+  line-height: 1;
+  min-width: unset;
+  padding: 0;
+}
+
+/* Dialog spacing */
+mat-dialog-content {
+  padding-top: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .header button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.page-container {
+  padding: 24px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: white;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.loading-container p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.results-summary {
+  margin: 16px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+}
+
+.course-badge {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-badge.active {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px !important;
+  color: #999;
+}
+
+.no-data mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .page-container {
+    padding: 16px;
+  }
+}
+
+
+.mat-mdc-select-value {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: black;
+}
+
+
+
+/* Paginator styles */
+mat-paginator {
+  margin-top: 20px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Dark mode support */
+.dark-theme mat-paginator {
+  background: #2d2d2d;
+  color: #f3f4f6;
+}
+
+/* Results summary */
+.results-summary {
+  margin: 16px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.dark-theme .results-summary {
+  color: #9ca3af;
+}

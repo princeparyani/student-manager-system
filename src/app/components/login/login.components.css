@@ -1,0 +1,170 @@
+body, html, .login-container {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); 
+
+  background: #f9fafb;   
+   background: #ffffff;
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: lightblue;
+}
+
+mat-card.login-card {
+  width: 100%;
+  max-width: 400px;           
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff; 
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08), 
+    0 4px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.35s ease;
+  
+  &:hover {
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.12),
+      0 8px 20px rgba(0, 0, 0, 0.06);
+    transform: translateY(-4px);
+  }
+}
+
+mat-card-header {
+  background: #ffffff;
+  padding: 32px 28px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0; 
+  
+  mat-card-title h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1e293b; 
+    letter-spacing: -0.4px;
+  }
+  
+  mat-card-subtitle {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 1.05rem;
+  }
+}
+
+mat-card-content {
+  padding: 28px 28px 36px;
+}
+
+mat-form-field.full-width {
+  width: 100%;
+  margin-bottom: 18px;
+  
+  .mat-mdc-form-field-flex {
+    background: #ffffff !important;
+  }
+  
+  &.mat-focused {
+    .mat-mdc-form-field-label {
+      color: #6366f1 !important; 
+    }
+    
+    .mat-mdc-form-field-ripple {
+      background-color: #6366f1 !important;
+    }
+  }
+  
+  input {
+    color: #0f172a;
+    font-size: 1rem;
+  }
+  
+  mat-icon {
+    color: #94a3b8;
+  }
+}
+
+button.mat-icon-button {
+  color: #94a3b8;
+  
+  &:hover {
+    color: #6366f1;
+    background: rgba(99, 102, 241, 0.08);
+  }
+}
+
+l
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ef4444;
+  font-size: 0.9rem;
+  margin: 12px 0 18px;
+  padding: 8px 14px;
+  background: rgba(239, 68, 68, 0.08);
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+
+button.login-button {
+  height: 50px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  border-radius: 12px;
+  background: #6366f1;     
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  transition: all 0.3s ease;
+ 
+  &:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  mat-spinner {
+    margin: 0 auto;
+  }
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.95rem;
+  color: #64748b;
+  
+  a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+    
+    &:hover {
+      color: #4f46e5;
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  mat-card.login-card {
+    max-width: 92%;
+    border-radius: 16px;
+  }
+  
+  mat-card-content {
+    padding: 24px 20px 32px;
+  }
+}

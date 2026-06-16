@@ -1,0 +1,143 @@
+<mat-card class="page-container">
+
+  <!-- Header -->
+  <div class="header">
+    <app-back-button [showText]="true" toolTipText="back to dashboard" fallbackRoute="/home"></app-back-button>
+    
+    <h2>Student List</h2>
+    <button mat-raised-button color="primary" (click)="openAddStudentPopup()">
+      <mat-icon>add</mat-icon>
+      Add Student
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <app-serach-bar 
+    [placeHolder]="'Search students by name, email or course...'" 
+    [showFilter]="true"
+    [filterOption]="['all', 'name', 'email', 'course']" 
+    (search)="onSearch($event)"
+    (filterChange)="onFilterChange($event)" 
+    (clearSearch)="onClearSearch()">
+  </app-serach-bar>
+
+  <!-- Loading Indicator -->
+   <div *ngIf="isLoading()" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading students...</p>
+  </div>
+
+  <!-- Results Summary -->
+  <div class="results-summary" *ngIf="!isLoading()">
+    <p>
+     Showing {{ filteredStudents().length }} of {{ students().length }} students
+      <span *ngIf="searchterm()"> for "{{ searchterm() }}"</span>
+    </p>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table mat-table [dataSource]="studentListData" class="mat-elevation-z8">
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="fullName">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let s">{{ s.fullName || '-' }}</td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let s">{{ s.email || '-' }}</td>
+      </ng-container>
+
+      <!-- Contact Column -->
+      <ng-container matColumnDef="contact">
+        <th mat-header-cell *matHeaderCellDef>Contact</th>
+        <td mat-cell *matCellDef="let s">{{ s.contact || '-' }}</td>
+      </ng-container>
+
+      <!-- Course Column -->
+      <ng-container matColumnDef="course">
+        <th mat-header-cell *matHeaderCellDef>Course</th>
+        <td mat-cell *matCellDef="let s">{{ s.course || '-' }}</td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let s">
+          <span *ngIf="s.status === 'active'">Active</span>
+          <span *ngIf="s.status !== 'active'">Inactive</span>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let s">
+          <!-- Performance Button -->
+          <button mat-icon-button color="primary" (click)="viewPerformance(s)" matTooltip="View Performance">
+            <mat-icon>analytics</mat-icon>
+          </button>
+
+          <!-- Edit Button -->
+          <button mat-icon-button color="accent" (click)="onEdit(s)" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <!-- Delete Button -->
+          <button mat-icon-button color="warn" (click)="onDelete(s.id)" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <!-- No Data Row -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+          <mat-icon>info</mat-icon>
+          <p *ngIf="searchterm()">No students found matching "{{ searchterm() }}"</p>
+          <p *ngIf="!searchterm()">No students available</p>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+
+  <!-- Paginator -->
+  <!-- <mat-paginator
+    [length]="totalcount()"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOption"
+    [pageIndex]="currentPage"
+    (page)="onPageChange($event)"
+    showFirstLastButtons
+    aria-label="Select page">
+  </mat-paginator> -->
+
+</mat-card>
+
+<!-- Dialog Template -->
+<ng-template #sandipPandya>
+  <div style="overflow: hidden;">
+    <div mat-dialog-title
+      style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 10px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600;">
+        {{ selectedStudent ? 'Edit Student' : 'Add Student' }}
+      </h2>
+      <button mat-icon-button (click)="closePopup()" style="margin-right: -8px;">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <mat-dialog-content style="max-height: 70vh; overflow-y: auto; padding: 0 24px 24px;">
+      <div style="min-width: 400px; max-width: 100%;">
+        <app-add-edit-student [student]="selectedStudent" (prince)="test()"></app-add-edit-student>
+      </div>
+    </mat-dialog-content>
+  </div>
+</ng-template>

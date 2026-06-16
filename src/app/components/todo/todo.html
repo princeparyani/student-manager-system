@@ -1,0 +1,80 @@
+<div class="todo-container">
+  <!-- Header -->
+  <div class="todo-header">
+    <h1>📋 My Tasks</h1>
+    <button mat-raised-button color="primary" (click)="openAddTodoDialog()">
+      <mat-icon>add</mat-icon>
+      Add Task
+    </button>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button mat-button [class.active]="filter === 'all'" (click)="filter = 'all'">
+      All ({{ todos.length }})
+    </button>
+    <button mat-button [class.active]="filter === 'active'" (click)="filter = 'active'">
+      Active ({{ activeCount }})
+    </button>
+    <button mat-button [class.active]="filter === 'completed'" (click)="filter = 'completed'">
+      Completed ({{ completedCount }})
+    </button>
+  </div>
+
+  <!-- Todo List -->
+  <div class="todo-list">
+    <mat-card *ngFor="let todo of filteredTodos" class="todo-item" [class.completed]="todo.completed">
+      <mat-card-content>
+        <div class="todo-content">
+          <div class="todo-checkbox">
+            <mat-checkbox [checked]="todo.completed" (change)="toggleComplete(todo)">
+            </mat-checkbox>
+          </div>
+
+          <div class="todo-details">
+            <h3 [class.completed-text]="todo.completed">{{ todo.title }}</h3>
+            <p *ngIf="todo.description">{{ todo.description }}</p>
+
+            <div class="todo-meta">
+              <span class="priority" [class]="todo.priority">
+                {{ todo.priority | titlecase }} Priority
+              </span>
+              <span class="due-date" *ngIf="todo.dueDate">
+                <mat-icon>event</mat-icon>
+                {{ todo.dueDate | date:'mediumDate' }}
+              </span>
+              <span class="created">
+                <mat-icon>schedule</mat-icon>
+                {{ todo.createdAt | date:'shortDate' }}
+              </span>
+            </div>
+          </div>
+
+          <span class="priority" [ngClass]="{
+  'high': todo.priority === 'high',
+  'medium': todo.priority === 'medium', 
+  'low': todo.priority === 'low'
+}">
+            {{ todo.priority | titlecase }} Priority
+          </span>
+
+          <div class="todo-actions">
+            <button mat-icon-button color="primary" (click)="editTodo(todo)" matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deleteTodo(todo.id)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredTodos.length === 0" class="empty-state">
+      <mat-icon>assignment</mat-icon>
+      <h3>No tasks found</h3>
+      <p>Click "Add Task" to create your first task!</p>
+    </div>
+  </div>
+</div>

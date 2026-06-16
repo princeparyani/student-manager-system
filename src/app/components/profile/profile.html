@@ -1,0 +1,113 @@
+<div class="profile-dialog">
+
+    <!-- Header -->
+    <div class="profile-header">
+        <div class="avatar">{{ initials }}</div>
+        <div class="header-info">
+            <h2>{{ currentUser?.fullName || 'My Profile' }}</h2>
+            <span class="role-badge">{{ currentUser?.role | titlecase }}</span>
+        </div>
+        <button mat-icon-button (click)="close()" class="close-btn">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-state">
+        <mat-spinner diameter="32"></mat-spinner>
+        <p>Loading profile...</p>
+    </div>
+
+    <!-- Form -->
+    <div class="profile-body" *ngIf="!isLoading">
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="fullName" autocomplete="name">
+                    <mat-icon matSuffix>person</mat-icon>
+                    <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">
+                        Name is required
+                    </mat-error>
+                    <mat-error *ngIf="profileForm.get('fullName')?.hasError('pattern')">
+                        Only letters allowed
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="email" type="email" autocomplete="email">
+                    <mat-icon matSuffix>email</mat-icon>
+                    <mat-error *ngIf="profileForm.get('email')?.hasError('required')">
+                        Email is required
+                    </mat-error>
+                    <mat-error *ngIf="profileForm.get('email')?.hasError('email')">
+                        Enter a valid email
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row two-col">
+                <mat-form-field appearance="outline">
+                    <mat-label>Country</mat-label>
+                    <mat-select formControlName="country" (selectionChange)="onCountryChange($event)">
+                        <mat-option value="">-- Select Country --</mat-option>
+                        <mat-option *ngFor="let c of countries" [value]="c.code">
+                            {{ c.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>State</mat-label>
+                    <mat-select formControlName="state">
+                        <mat-option value="">
+                            {{ isLoadingStates ? 'Loading states...' : '-- Select State --' }}
+                        </mat-option>
+                        <mat-option *ngFor="let s of states" [value]="s.name">
+                            {{ s.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>New Password (leave blank to keep current)</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+                        autocomplete="new-password">
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="profileForm.get('password')?.hasError('minlength')">
+                        Password must be at least 8 characters
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Messages -->
+            <div *ngIf="errorMessage" class="message error-msg">
+                <mat-icon>error</mat-icon>
+                {{ errorMessage }}
+            </div>
+
+            <div *ngIf="successMessage" class="message success-msg">
+                <mat-icon>check_circle</mat-icon>
+                {{ successMessage }}
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button mat-button type="button" (click)="close()">Cancel</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+                    <mat-spinner *ngIf="isSaving" diameter="18"></mat-spinner>
+                    <span *ngIf="!isSaving">Save Changes</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
